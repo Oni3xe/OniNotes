@@ -49,7 +49,7 @@ Tabs `NOTES` `BOARDS` `SETTINGS` (`HudNavTabs`, Settings is the full-word far-ri
 
 ## Chromekit
 
-The UI kit is a git submodule at `chromekit/`, pinned to commit `e516e5e` (tag `v1.5.2`). Do not edit it from this repo. Tokens are chromekit 1.2.
+The UI kit is a git submodule at `chromekit/`, pinned to commit `8015533` (tag `v1.6.0`). Do not edit it from this repo. Tokens are chromekit 1.2.
 
 ```sh
 git clone --recurse-submodules https://github.com/Oni3xe/OniNotes.git
