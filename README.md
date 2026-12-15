@@ -2,6 +2,10 @@
 
 Android note list. Dark only, on chromekit. Notes stay on the device.
 
+## Install
+
+Download the latest APK from the [GitHub releases page](https://github.com/Oni3xe/OniNotes/releases/latest), then open it on your Android device to install (Android may ask you to allow installs from your browser or file manager).
+
 ## Features
 
 - List of notes, newest edit first by default. Each row shows the title (or UNTITLED), a one-line snippet of the body, and the edit time (`yyyy-MM-dd HH:mm`). Pinned notes stay at the top. Sort cycles through edited, created, and title.
