@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- Generated token resources. The window theme uses cybr_bg and cybr_red; the rest are the kit set. -->
+    <issue id="UnusedResources">
+        <ignore path="src/main/res/values/chromekit_tokens.xml" />
+    </issue>
+</lint>

@@ -1,0 +1,19 @@
+{
+  "tokens": {
+    "kotlin": "app/src/main/java/com/oni3xe/cybrnotes/chromekit/Tokens.kt",
+    "package": "com.oni3xe.cybrnotes.chromekit",
+    "colorType": "long",
+    "xml": "app/src/main/res/values/chromekit_tokens.xml"
+  },
+  "check": {
+    "profile": "compose",
+    "sources": ["app/src/main"],
+    "generated": [
+      "app/src/main/java/com/oni3xe/cybrnotes/chromekit/Tokens.kt",
+      "app/src/main/res/values/chromekit_tokens.xml"
+    ],
+    "hud": [],
+    "materialRules": true,
+    "exceptions": []
+  }
+}

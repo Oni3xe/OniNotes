@@ -1,0 +1,3 @@
+[submodule "chromekit"]
+	path = chromekit
+	url = https://github.com/Oni3xe/ChromeKit.git
