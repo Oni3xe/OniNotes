@@ -67,7 +67,7 @@ python3 chromekit/tools/check_standard.py --config chromekit.json --root .
 
 Launcher theme sync uses the kit's client. `MainActivity` calls `ChromekitThemeState.get(context, allowDebug = BuildConfig.DEBUG)` before Compose. Debug builds can trust a debug-signed launcher. A release build stays on the local theme while the release cert pin is still the placeholder. A trusted share applies theme, glass, shadow, blur style and background only. The backdrop follows the launcher wallpaper (including a DEFAULT share that carries a wallpaper URI), is drawn edge to edge behind transparent system bars via `HudWindow(backdrop = …)`, and the chamfered frame keeps the glass tint inside the cut. Glitch stays on the launcher.
 
-The bundled fonts (Rajdhani, JetBrains Mono) ship inside the chromekit submodule under the SIL Open Font License 1.1. The MIT licence covers this app's code.
+The bundled fonts (Rajdhani, JetBrains Mono) ship inside the chromekit submodule under the SIL Open Font License 1.1. OniNotes is free software under the GNU General Public License v3.0.
 
 ## Build
 
@@ -79,6 +79,6 @@ JDK 21, Android SDK platform 37 and build-tools 36.0.0.
 
 The debug APK is `app/build/outputs/apk/debug/`.
 
-## Licence
+## License
 
-MIT. See `LICENSE`.
+OniNotes is free software under the [GNU General Public License v3.0](LICENSE).
