@@ -4,6 +4,7 @@ import com.oni3xe.chromekit.theme.LAUNCHER_CERT_SHA256
 import com.oni3xe.chromekit.theme.LAUNCHER_DEBUG_CERT_SHA256
 import com.oni3xe.chromekit.theme.LauncherThemeContract
 import com.oni3xe.chromekit.theme.LauncherTrust
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -11,7 +12,7 @@ import org.junit.Test
 class LauncherSyncTest {
     @Test
     fun releaseDoesNotFollowADebugLauncher() {
-        assertTrue(LauncherTrust.acceptedPins(LAUNCHER_CERT_SHA256, allowDebug = false).isEmpty())
+        assertEquals(setOf(LAUNCHER_CERT_SHA256), LauncherTrust.acceptedPins(LAUNCHER_CERT_SHA256, allowDebug = false))
         val debugCert = hexBytes(LAUNCHER_DEBUG_CERT_SHA256)
         assertFalse(
             LauncherTrust.isTrusted(
@@ -29,16 +30,17 @@ class LauncherSyncTest {
         )
     }
 
-    /** Release builds are debug-key signed like the launcher, so the box-signed launcher must be trusted in them too. */
+    /** The launcher has its own release key now: release trusts that pinned cert and never the box debug key. */
     @Test
-    fun boxSignedLauncherIsTrustedInEveryBuild() {
-        assertTrue(BuildConfig.TRUST_BOX_SIGNED_LAUNCHER)
-        val allow = BuildConfig.DEBUG || BuildConfig.TRUST_BOX_SIGNED_LAUNCHER
+    fun releaseTrustsOnlyThePinnedLauncherCert() {
+        assertFalse(BuildConfig.TRUST_BOX_SIGNED_LAUNCHER)
+        assertEquals("bc51dd8ea779083cd3daff1d0d37fecbeb469c31b04167f982e86e591f96c2fc", LAUNCHER_CERT_SHA256)
+        assertEquals(BuildConfig.DEBUG, BuildConfig.DEBUG || BuildConfig.TRUST_BOX_SIGNED_LAUNCHER)
         assertTrue(
             LauncherTrust.isTrusted(
                 LauncherThemeContract.LAUNCHER_PACKAGE,
-                listOf(hexBytes(LAUNCHER_DEBUG_CERT_SHA256)),
-                allowDebug = allow,
+                listOf(hexBytes(LAUNCHER_CERT_SHA256)),
+                allowDebug = false,
             ),
         )
     }

@@ -18,9 +18,9 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        // The launcher is still signed with the box debug key and ChromeKit has no release pin yet, so release
-        // builds must trust that key or theme/wallpaper sync fails closed. Set false once the launcher has a pinned release key.
-        buildConfigField("boolean", "TRUST_BOX_SIGNED_LAUNCHER", "true")
+        // The launcher now ships with its own release key, pinned in ChromeKit v1.6.0, so release builds trust only that
+        // cert. True would also trust the box debug key in release; keep false.
+        buildConfigField("boolean", "TRUST_BOX_SIGNED_LAUNCHER", "false")
         applicationId = "com.oni3xe.cybrnotes"
         minSdk = 26
         targetSdk = 37
